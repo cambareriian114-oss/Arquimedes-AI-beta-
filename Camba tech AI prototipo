@@ -1,0 +1,70 @@
+
+# ARQUIMEDES AI
+# CAMBA TECHNOLOGIES
+
+import tkinter as tk
+from datetime import datetime
+
+def responder():
+    pregunta = entrada.get().lower()
+
+    if "hola" in pregunta:
+        respuesta = "Saludos. Soy ARQUIMEDES."
+
+    elif "hora" in pregunta:
+        respuesta = datetime.now().strftime("%H:%M")
+
+    elif "fecha" in pregunta:
+        respuesta = datetime.now().strftime("%d/%m/%Y")
+
+    elif "quien sos" in pregunta:
+        respuesta = "Soy ARQUIMEDES AI, de Camba Technologies."
+
+    else:
+        respuesta = "Estoy procesando tu solicitud."
+
+    pantalla.insert(tk.END, "\nVOS: " + pregunta)
+    pantalla.insert(tk.END, "\nARQUIMEDES: " + respuesta + "\n")
+
+    entrada.delete(0, tk.END)
+
+ventana = tk.Tk()
+ventana.title("ARQUIMEDES AI")
+ventana.geometry("360x600")
+ventana.configure(bg="#071321")
+
+titulo = tk.Label(
+    ventana,
+    text="ARQUIMEDES AI",
+    fg="#38BFFF",
+    bg="#071321",
+    font=("Arial", 22, "bold")
+)
+titulo.pack(pady=20)
+
+pantalla = tk.Text(
+    ventana,
+    bg="#10243B",
+    fg="white",
+    font=("Arial", 12)
+)
+pantalla.pack(padx=15, pady=15, fill="both", expand=True)
+
+entrada = tk.Entry(
+    ventana,
+    bg="#10243B",
+    fg="white",
+    font=("Arial", 13)
+)
+entrada.pack(fill="x", padx=15, pady=10)
+
+boton = tk.Button(
+    ventana,
+    text="ENVIAR",
+    command=responder,
+    bg="#087FC4",
+    fg="white"
+)
+boton.pack(pady=10)
+
+ventana.mainloop()
